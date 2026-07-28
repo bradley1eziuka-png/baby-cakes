@@ -1392,6 +1392,13 @@ ul, ol { margin: 0; padding: 0; }
 .cta-band p { color: rgba(250,247,242,.76); margin-inline: auto; margin-bottom: var(--sp-6); }
 .cta-band .btn-row { justify-content: center; }
 
+/* .cta-band is dark like .section--ink but isn't one, so it never picked
+   up the cream-on-dark override below — the "Call" ghost button's text
+   and border were rendering in the default near-black .btn--ghost color,
+   invisible against this section's dark background. */
+.cta-band .btn--ghost { color: var(--ink-invert); border-color: var(--line-invert); }
+.cta-band .btn--ghost:hover { border-color: var(--ink-invert); background: rgba(250,247,242,.07); }
+
 /* --- Footer ------------------------------------------------------------- */
 
 .site-footer {
