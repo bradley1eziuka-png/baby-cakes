@@ -1,0 +1,26 @@
+# Dependencies (reproduce with: npm install)
+node_modules/
+
+# macOS
+.DS_Store
+
+# Local QA screenshots from screenshot.mjs — not part of the site
+temporary screenshots/
+
+# Raw client source photos (HEIC/PNG originals for build-images.mjs).
+# Excluded from the public repo on purpose: a few sources were deliberately
+# left out of the live site (identifiable minors, unclear consent — see
+# build-images.mjs) and shouldn't end up in git history either. The
+# processed, curated output actually used by the site lives in images/.
+Pictures/
+
+# Claude Code skill packages referenced by CLAUDE.md — local tooling for
+# building this site, not part of the site itself.
+Agent-Skills-for-Context-Engineering-main/
+marketingskills-main/
+stop-slop-main/
+ui-ux-pro-max-skill-main/
+Frontend design skill.md
+
+# Empty placeholder, nothing to track
+Brand Assets/

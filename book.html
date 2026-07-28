@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Now | Request a Quote | Baby Cakes by Brit</title>
+<meta name="description" content="Request a quote for pancake bar, ramen bar, flower bar, or mimosa cart catering in Metro Detroit and across Michigan. Send your date and guest count.">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Book Now | Request a Quote | Baby Cakes by Brit">
+<meta property="og:description" content="Request a quote for pancake bar, ramen bar, flower bar, or mimosa cart catering in Metro Detroit and across Michigan. Send your date and guest count.">
+<meta property="og:image" content="images/pancake-flight-1000.webp">
+<!-- TODO: add <link rel="canonical"> and absolute og:url + og:image once the domain is connected in Vercel. -->
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href="index.html" aria-label="Baby Cakes by Brit, home">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 51h16"/><path d="M32 51v-7"/><path d="M16.5 44q15.5 3 31 0"/>
+        <rect x="18.5" y="34" width="27" height="10" rx="5"/>
+        <rect x="21.5" y="25.5" width="21" height="8.5" rx="4.25"/>
+        <rect x="24.5" y="18" width="15" height="7.5" rx="3.75"/>
+        <circle cx="32" cy="12.5" r="2.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="brand__type">
+        <span class="brand__name">Baby Cakes</span>
+        <span class="brand__sub">Mobile Event Experiences</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav__link" href="services.html">Services</a>
+      <a class="nav__link" href="gallery.html">Gallery</a>
+      <a class="nav__link" href="testimonials.html">Reviews</a>
+      <a class="nav__link" href="about.html">About</a>
+      <a class="nav__link" href="faq.html">FAQ</a>
+    </nav>
+
+    <a class="btn btn--primary btn--sm header__cta" href="book.html">Get a Quote</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+      <span class="menu-toggle__bars"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" data-open="false">
+  <nav aria-label="Mobile">
+    <a class="mobile-nav__link" href="services.html">Services <span class="idx">01</span></a>
+    <a class="mobile-nav__link" href="gallery.html">Gallery <span class="idx">02</span></a>
+    <a class="mobile-nav__link" href="testimonials.html">Reviews <span class="idx">03</span></a>
+    <a class="mobile-nav__link" href="about.html">About <span class="idx">04</span></a>
+    <a class="mobile-nav__link" href="faq.html">FAQ <span class="idx">05</span></a>
+    <a class="mobile-nav__link" href="book.html" aria-current="page">Book Now <span class="idx">06</span></a>
+  </nav>
+</div>
+
+<main id="main">
+  <section class="page-head">
+    <div class="shell shell--narrow">
+      <p class="eyebrow">Inquiry to quote</p>
+      <h1 class="page-head__title">Book Baby Cakes</h1>
+      <p class="lead page-head__lead">Tell us about your event and we'll come back with a quote. Eight fields, about a minute.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell shell--narrow">
+      <div class="form-wrap" data-reveal>
+        <!-- TODO: replace YOURFORMID with the real Formspree endpoint before launch.
+             Formspree setup: create a form, copy its endpoint, paste it into the action below. -->
+        <form class="quote-form" action="https://formspree.io/f/YOURFORMID" method="POST" data-quote-form>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required>
+            </div>
+
+            <div class="field">
+              <label for="event-date">Event date</label>
+              <input type="date" id="event-date" name="event date" required>
+            </div>
+
+            <div class="field">
+              <label for="guests">Guest count</label>
+              <input type="number" id="guests" name="guest count" min="1" step="1" inputmode="numeric" placeholder="Approximate is fine" required>
+            </div>
+
+            <div class="field">
+              <label for="location">Event location</label>
+              <input type="text" id="location" name="location" placeholder="City, or venue name" required>
+            </div>
+
+            <fieldset class="fieldset field--full" data-service-group>
+              <legend class="fieldset__legend">Which bars are you considering? <span class="opt">Pick any</span></legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="services" value="Pancake Bar"> Pancake Bar</label>
+                <label class="check"><input type="checkbox" name="services" value="Ramen Bar"> Ramen Bar</label>
+                <label class="check"><input type="checkbox" name="services" value="Flower Bar"> Flower Bar</label>
+                <label class="check"><input type="checkbox" name="services" value="Mimosa Cart"> Mimosa Cart</label>
+              </div>
+            </fieldset>
+
+            <div class="field field--full">
+              <label for="dietary">Dietary needs <span class="opt">optional</span></label>
+              <input type="text" id="dietary" name="dietary needs" placeholder="Gluten-free, vegan, allergies">
+            </div>
+
+            <div class="field field--full">
+              <label for="message">Anything else? <span class="opt">optional</span></label>
+              <textarea id="message" name="message" placeholder="Event type, timing, flavors you have your eye on, or what you're picturing."></textarea>
+            </div>
+          </div>
+
+          <!-- Honeypot: bots fill hidden fields, people don't. -->
+          <div class="hp" aria-hidden="true">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-note">
+            <p>Quotes vary by guest count, travel, dietary needs, and add-ons. The more detail you send, the closer the first number lands.</p>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">Send My Inquiry</button>
+            <p class="small muted" data-form-status role="status" aria-live="polite" style="margin:0"></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="book__aside" data-reveal>
+        <div>
+          <h2 class="footer__title">Prefer to talk?</h2>
+          <!-- TODO: replace the placeholder contact details. -->
+          <p class="footer__contact"><a href="tel:+10000000000">(000) 000-0000</a><br><a href="mailto:hello@babycakesbybrit.com">hello@babycakesbybrit.com</a></p>
+        </div>
+        <div>
+          <h2 class="footer__title">Service area</h2>
+          <p class="small muted">Free travel within 25 miles of Rochester Hills. Statewide Michigan available, travel quoted case by case.</p>
+        </div>
+        <div>
+          <h2 class="footer__title">What happens next</h2>
+          <p class="small muted">We read every inquiry and reply with a quote. If your date is already booked, we'll tell you straight away.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Baby Cakes by Brit, home">
+          <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 51h16"/><path d="M32 51v-7"/><path d="M16.5 44q15.5 3 31 0"/>
+        <rect x="18.5" y="34" width="27" height="10" rx="5"/>
+        <rect x="21.5" y="25.5" width="21" height="8.5" rx="4.25"/>
+        <rect x="24.5" y="18" width="15" height="7.5" rx="3.75"/>
+        <circle cx="32" cy="12.5" r="2.6" fill="currentColor" stroke="none"/>
+      </svg>
+          <span class="brand__type">
+            <span class="brand__name">Baby Cakes</span>
+            <span class="brand__sub">Mobile Event Experiences</span>
+          </span>
+        </a>
+        <p class="footer__contact" style="margin-top:var(--sp-5)">
+          Rochester Hills, Michigan<br>
+          Serving Metro Detroit and statewide<br>
+          <!-- TODO: swap the placeholder email and phone for real contact details. -->
+          <a href="mailto:hello@babycakesbybrit.com">hello@babycakesbybrit.com</a><br>
+          <a href="tel:+10000000000">(000) 000-0000</a>
+        </p>
+
+        <!-- Social: flex row. TikTok and Facebook drop in as sibling <li> items. -->
+        <ul class="social-row">
+          <li>
+            <a href="https://www.instagram.com/babycakesbybrit/" target="_blank" rel="noopener noreferrer" aria-label="Baby Cakes by Brit on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5.2"/>
+                <circle cx="12" cy="12" r="4.2"/>
+                <circle cx="17.6" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">Explore</h2>
+        <ul class="footer__list">
+          <li><a href="services.html">Services</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="testimonials.html">Reviews</a></li>
+          <li><a href="about.html">About Brit</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="book.html">Book Now</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="footer__title">The Bars</h2>
+        <ul class="footer__list">
+          <li><a href="services.html#pancake-bar">Pancake Bar</a></li>
+          <li><a href="services.html#ramen-bar">Ramen Bar</a></li>
+          <li><a href="services.html#flower-bar">Flower Bar</a></li>
+          <li><a href="services.html#mimosa-cart">Mimosa Cart</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; <span data-year>2026</span> Baby Cakes by Brit. Rochester Hills, MI.</span>
+      <span>Mobile dessert catering &amp; event bar rental in Michigan</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn--primary" href="book.html">Get a Quote</a>
+  <!-- TODO: replace the placeholder number. -->
+  <a class="sticky-cta__call" href="tel:+10000000000" aria-label="Call Baby Cakes by Brit">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 16.9v2.8a1.9 1.9 0 0 1-2.1 1.9 18.6 18.6 0 0 1-8.1-2.9 18.3 18.3 0 0 1-5.6-5.6A18.6 18.6 0 0 1 2.3 5a1.9 1.9 0 0 1 1.9-2.1H7a1.9 1.9 0 0 1 1.9 1.6c.1 1 .3 1.9.6 2.8a1.9 1.9 0 0 1-.4 2L7.9 10.5a15 15 0 0 0 5.6 5.6l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.5 2.8.6A1.9 1.9 0 0 1 21 16.9Z"/>
+    </svg>
+  </a>
+</div>
+
+<script src="js/site.js" defer></script>
+</body>
+</html>
