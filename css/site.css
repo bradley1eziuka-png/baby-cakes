@@ -514,9 +514,10 @@ ul, ol { margin: 0; padding: 0; }
   right: 0;
   bottom: 0;
   z-index: 98;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--sp-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
   padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom));
   background: rgba(250, 247, 242, 0.94);
   backdrop-filter: saturate(160%) blur(14px);
@@ -524,7 +525,13 @@ ul, ol { margin: 0; padding: 0; }
   border-top: 1px solid var(--line);
   box-shadow: 0 -6px 20px rgba(28,26,23,.05);
 }
-.sticky-cta .btn { width: 100%; }
+/* Content-sized, not stretched: a grid/flex child otherwise defaults to
+   filling its row, which is exactly what made this look like a second
+   copy of the hero's full-width button instead of a slim utility bar. */
+.sticky-cta .btn {
+  flex: none;
+  padding-inline: var(--sp-4);
+}
 .sticky-cta__call {
   display: inline-flex;
   align-items: center;
