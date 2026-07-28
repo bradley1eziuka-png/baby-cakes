@@ -154,7 +154,7 @@ FOOTER = f'''<footer class="site-footer">
 </footer>
 
 <div class="sticky-cta">
-  <a class="btn btn--primary" href="book.html">Get a Quote</a>
+  <a class="btn btn--primary btn--sm" href="book.html">Get a Quote</a>
   <!-- TODO: replace the placeholder number. -->
   <a class="sticky-cta__call" href="tel:{TEL_HREF}" aria-label="Call {SITE}">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -451,8 +451,18 @@ testimonials_body = f'''  <section class="page-head">
 
   <section class="section">
     <div class="shell">
-      <div class="quotes quotes--3">
-        {"".join(quote_card(t, n, g, f, (i % 3) * 80) for i, (t, n, g, f) in enumerate(TESTIMONIALS))}
+      <div class="carousel" data-carousel-wrap>
+        <div class="quotes quotes--3" data-carousel>
+          {"".join(quote_card(t, n, g, f, (i % 3) * 80) for i, (t, n, g, f) in enumerate(TESTIMONIALS))}
+        </div>
+        <div class="carousel__controls">
+          <button class="carousel__btn" type="button" data-carousel-prev aria-label="Previous review">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="carousel__btn" type="button" data-carousel-next aria-label="Next review">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
     </div>
   </section>

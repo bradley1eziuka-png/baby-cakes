@@ -505,6 +505,9 @@ ul, ol { margin: 0; padding: 0; }
 
 /* --- Sticky mobile CTA bar ---------------------------------------------- */
 
+/* Lightweight utility bar, not a second full CTA: smaller button, smaller
+   call button, tighter padding than the hero/header's primary "Get a
+   Quote" so it reads as a persistent aid rather than a competing ask. */
 .sticky-cta {
   position: fixed;
   left: 0;
@@ -513,13 +516,13 @@ ul, ol { margin: 0; padding: 0; }
   z-index: 98;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: var(--sp-3);
-  padding: var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-4) calc(var(--sp-2) + env(safe-area-inset-bottom));
   background: rgba(250, 247, 242, 0.94);
   backdrop-filter: saturate(160%) blur(14px);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-top: 1px solid var(--line);
-  box-shadow: 0 -8px 28px rgba(28,26,23,.06);
+  box-shadow: 0 -6px 20px rgba(28,26,23,.05);
 }
 .sticky-cta .btn { width: 100%; }
 .sticky-cta__call {
@@ -527,9 +530,9 @@ ul, ol { margin: 0; padding: 0; }
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-width: 58px;
-  min-height: 52px;
-  padding-inline: var(--sp-4);
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--sp-3);
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
   background: var(--surface-float);
@@ -537,11 +540,12 @@ ul, ol { margin: 0; padding: 0; }
   text-decoration: none;
   transition: border-color .3s var(--ease-out), transform .45s var(--ease-spring);
 }
+.sticky-cta__call svg { width: 16px; height: 16px; }
 .sticky-cta__call:hover { border-color: var(--ink); transform: translateY(-2px); }
 .sticky-cta__call:active { transform: translateY(0); }
 
 @media (min-width: 900px) { .sticky-cta { display: none; } }
-@media (max-width: 899px) { body { padding-bottom: 84px; } }
+@media (max-width: 899px) { body { padding-bottom: 68px; } }
 
 /* --- Hero --------------------------------------------------------------- */
 
@@ -1002,6 +1006,13 @@ ul, ol { margin: 0; padding: 0; }
 @media (min-width: 720px)  { .steps { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 
+/* The browser's native ol marker ("1.", "2.") has zero padding to sit in
+   at true mobile widths and hangs off the left edge of the viewport. At
+   720px+ .steps is already 2+ columns with room to spare, so this stays
+   scoped to single-column mobile only — desktop keeps its markers exactly
+   as before. */
+@media (max-width: 719px) { .steps { list-style: none; } }
+
 .step {
   position: relative;
   padding-top: var(--sp-5);
@@ -1074,6 +1085,64 @@ ul, ol { margin: 0; padding: 0; }
 }
 .stars { display: inline-flex; gap: 2px; color: var(--brass); }
 .stars svg { width: 12px; height: 12px; }
+
+/* --- Mobile carousels -----------------------------------------------------
+   .cards / .quotes opt in via [data-carousel]. Below 900px the grid becomes
+   a horizontal scroll-snap track — native touch swipe, no drag JS needed —
+   bleeding to the viewport edge with a peek of the next card. At 900px+ the
+   plain grid rules above apply untouched, so desktop never sees this.
+   site.js only wires the prev/next buttons and, where data-carousel-auto
+   is set, a pausing autoplay timer; it never runs above 899px. */
+
+.carousel { position: relative; }
+
+@media (max-width: 899px) {
+  [data-carousel] {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) var(--sp-2);
+  }
+  [data-carousel]::-webkit-scrollbar { display: none; }
+  [data-carousel] > * { flex: 0 0 84%; scroll-snap-align: center; }
+  [data-carousel] > .quote { flex-basis: 88%; }
+
+  /* Desktop's 4-card grid keeps Flower Bar; the mobile carousel doesn't.
+     Hiding it here (rather than removing it from the DOM) means the
+     desktop grid is untouched while the remaining 3 cards still lay out
+     correctly in the scroll track. */
+  [data-carousel] > .card--carousel-hide { display: none; }
+}
+
+.carousel__controls {
+  display: none;
+  justify-content: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+}
+@media (max-width: 899px) { .carousel__controls { display: flex; } }
+
+.carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--surface-float);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color .3s var(--ease-out), color .3s var(--ease-out), transform .3s var(--ease-spring);
+}
+.carousel__btn:hover { border-color: var(--brass); color: var(--brass); }
+.carousel__btn:active { transform: scale(.94); }
+.carousel__btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
 
 /* --- Gallery ------------------------------------------------------------ */
 
